@@ -9,7 +9,8 @@ import java.util.List;
 /**
  * 八字测试
  * @author 6tail
- * @deprecated 见BaZiTestNew
+ * @deprecated
+ * @see BaZiNewTest
  */
 @Deprecated
 public class BaZiTest {

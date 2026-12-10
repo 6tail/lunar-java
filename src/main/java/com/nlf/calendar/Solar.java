@@ -92,10 +92,6 @@ public class Solar {
     if (day < 1) {
       throw new IllegalArgumentException(String.format("wrong day %d", day));
     }
-    int days = SolarUtil.getDaysOfMonth(year, month);
-    if (day > days) {
-      throw new IllegalArgumentException(String.format("only %d days in solar year %d month %d", days, year, month));
-    }
     if (hour < 0 || hour > 23) {
       throw new IllegalArgumentException(String.format("wrong hour %d", hour));
     }
@@ -104,6 +100,12 @@ public class Solar {
     }
     if (second < 0 || second > 59) {
       throw new IllegalArgumentException(String.format("wrong second %d", second));
+    }
+    if (1582 != year || 10 != month) {
+      int days = SolarUtil.getDaysOfMonth(year, month);
+      if (day > days) {
+        throw new IllegalArgumentException(String.format("only %d days in solar year %d month %d", days, year, month));
+      }
     }
     this.year = year;
     this.month = month;

@@ -14,7 +14,7 @@ import java.util.List;
  *
  * @author 6tail
  */
-public class BaZiTestNew {
+public class BaZiNewTest {
 
   @Test
   public void test1() {

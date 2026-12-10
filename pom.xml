@@ -7,7 +7,7 @@
     <groupId>cn.6tail</groupId>
     <artifactId>lunar</artifactId>
     <packaging>jar</packaging>
-    <version>1.7.8</version>
+    <version>1.7.9</version>
     <name>${project.groupId}:${project.artifactId}</name>
     <url>https://github.com/6tail/lunar-java</url>
     <description>a calendar library for Solar and Chinese Lunar</description>
@@ -33,21 +33,19 @@
     <properties>
         <encoding>UTF-8</encoding>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <sourceEncoding>UTF-8</sourceEncoding>
-        <source-version>1.8</source-version>
-        <target-version>1.8</target-version>
+        <release-version>8</release-version>
         <creator>6tail</creator>
         <junit-version>4.13.2</junit-version>
-        <maven-compiler-plugin-version>3.3</maven-compiler-plugin-version>
-        <maven-jar-plugin-version>3.3.0</maven-jar-plugin-version>
-        <maven-surefire-plugin-version>2.5</maven-surefire-plugin-version>
-        <maven-javadoc-plugin-version>2.9</maven-javadoc-plugin-version>
-        <maven-source-plugin-version>2.4</maven-source-plugin-version>
-        <maven-release-plugin-version>2.2.2</maven-release-plugin-version>
-        <maven-gpg-plugin-version>3.1.0</maven-gpg-plugin-version>
-        <maven-deploy-plugin-version>3.1.2</maven-deploy-plugin-version>
-        <maven-assembly-plugin-version>2.2-beta-5</maven-assembly-plugin-version>
-        <central-publishing-maven-plugin-version>0.7.0</central-publishing-maven-plugin-version>
+        <maven-compiler-plugin-version>3.16.0</maven-compiler-plugin-version>
+        <maven-jar-plugin-version>3.5.1</maven-jar-plugin-version>
+        <maven-surefire-plugin-version>3.6.1</maven-surefire-plugin-version>
+        <maven-javadoc-plugin-version>3.12.0</maven-javadoc-plugin-version>
+        <maven-source-plugin-version>3.4.0</maven-source-plugin-version>
+        <maven-release-plugin-version>3.3.1</maven-release-plugin-version>
+        <maven-gpg-plugin-version>3.2.8</maven-gpg-plugin-version>
+        <maven-deploy-plugin-version>3.2.0</maven-deploy-plugin-version>
+        <maven-assembly-plugin-version>3.8.0</maven-assembly-plugin-version>
+        <central-publishing-maven-plugin-version>0.12.0</central-publishing-maven-plugin-version>
     </properties>
 
     <dependencies>
@@ -66,9 +64,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin-version}</version>
                 <configuration>
-                    <source>${source-version}</source>
-                    <target>${target-version}</target>
                     <encoding>${encoding}</encoding>
+                    <release>${release-version}</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -107,9 +104,8 @@
                             <goal>jar</goal>
                         </goals>
                         <configuration>
-                            <javadocExecutable>${java.home}/../bin/javadoc</javadocExecutable>
-                            <additionalparam>-Xdoclint:none</additionalparam>
-                            <source>${source-version}</source>
+                            <release>${release-version}</release>
+                            <doclint>none</doclint>
                         </configuration>
                     </execution>
                 </executions>
@@ -130,16 +126,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
                 <version>${maven-release-plugin-version}</version>
-                <configuration>
-                    <arguments>-Dgpg.passphrase=${gpg.passphrase}</arguments>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
                 <version>${maven-gpg-plugin-version}</version>
                 <configuration>
-                    <passphrase>${gpg.passphrase}</passphrase>
+                    <bestPractices>true</bestPractices>
                 </configuration>
                 <executions>
                     <execution>

@@ -291,7 +291,11 @@ public class SolarUtil {
    * @return 周数
    */
   public static int getWeeksOfMonth(int year, int month, int start) {
-    return (int) Math.ceil((getDaysOfMonth(year, month) + Solar.fromYmd(year, month, 1).getWeek() - start) * 1D / WEEK.length);
+    int offset = Solar.fromYmd(year, month, 1).getWeek() - start;
+    if (offset < 0) {
+      offset += 7;
+    }
+    return (int) Math.ceil((getDaysOfMonth(year, month) + offset) * 1D / WEEK.length);
   }
 
   /**

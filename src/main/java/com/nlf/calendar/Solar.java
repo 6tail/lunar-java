@@ -301,7 +301,7 @@ public class Solar {
    */
   public static List<Solar> fromBaZi(String yearGanZhi, String monthGanZhi, String dayGanZhi, String timeGanZhi, int sect, int baseYear) {
     sect = (1 == sect) ? 1 : 2;
-    List<Solar> l = new ArrayList<Solar>();
+    List<Solar> l = new ArrayList<>();
     // 月地支距寅月的偏移值
     int m = LunarUtil.find(monthGanZhi.substring(1), LunarUtil.ZHI, -1) - 2;
     if (m < 0) {
@@ -336,7 +336,7 @@ public class Solar {
     while (y <= endYear) {
       if (y >= startYear) {
         // 立春为寅月的开始
-        List<Solar> jieQiList = new ArrayList<Solar>(Lunar.fromYmd(y, 1, 1).getJieQiTable().values());
+        List<Solar> jieQiList = new ArrayList<>(Lunar.fromYmd(y, 1, 1).getJieQiTable().values());
         // 节令推移，年干支和月干支就都匹配上了
         Solar solarTime = jieQiList.get(4 + m);
         if (solarTime.getYear() >= baseYear) {
@@ -408,7 +408,7 @@ public class Solar {
    * @return 劳动节等
    */
   public List<String> getFestivals() {
-    List<String> l = new ArrayList<String>();
+    List<String> l = new ArrayList<>();
     //获取几月几日对应的节日
     String f = SolarUtil.FESTIVAL.get(month + "-" + day);
     if (null != f) {
@@ -437,7 +437,7 @@ public class Solar {
    * @return 非正式的节日列表，如中元节
    */
   public List<String> getOtherFestivals() {
-    List<String> l = new ArrayList<String>();
+    List<String> l = new ArrayList<>();
     List<String> fs = SolarUtil.OTHER_FESTIVAL.get(month + "-" + day);
     if (null != fs) {
       l.addAll(fs);
@@ -885,11 +885,17 @@ public class Solar {
     if (month == 5 && day == 1) {
       return 3;
     }
+    if (year >= 2025 && month == 5 && day == 2) {
+      return 3;
+    }
     // 国庆
     if (month == 10 && day >= 1 && day <= 3) {
       return 3;
     }
     Lunar lunar = getLunar();
+    if (year >= 2025 && Math.abs(lunar.getMonth()) == 12 && lunar.getDay() >= 29 && lunar.getYear() != lunar.next(1).getYear()) {
+      return 3;
+    }
     // 春节
     if (lunar.getMonth() == 1 && lunar.getDay() >= 1 && lunar.getDay() <= 3) {
       return 3;

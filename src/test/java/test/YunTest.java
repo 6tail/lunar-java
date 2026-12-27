@@ -3,6 +3,7 @@ package test;
 import com.nlf.calendar.EightChar;
 import com.nlf.calendar.Lunar;
 import com.nlf.calendar.Solar;
+import com.nlf.calendar.eightchar.DaYun;
 import com.nlf.calendar.eightchar.Yun;
 import org.junit.Assert;
 import org.junit.Test;
@@ -81,6 +82,18 @@ public class YunTest {
     EightChar eightChar = lunar.getEightChar();
     Yun yun = eightChar.getYun(0, 2);
     Assert.assertEquals("起运阳历", "2020-03-21", yun.getStartSolar().toYmd());
+  }
+
+  @Test
+  public void test7() {
+    Solar solar = new Solar(2018, 6, 11, 9, 30, 0);
+    DaYun[] daYun = solar.getLunar().getEightChar().getYun(0, 2).getDaYun();
+    Assert.assertEquals("", daYun[0].getGanZhi());
+    Assert.assertEquals("", daYun[0].getXun());
+    Assert.assertEquals("", daYun[0].getXunKong());
+    Assert.assertEquals("丁巳", daYun[1].getGanZhi());
+    Assert.assertEquals("甲寅", daYun[1].getXun());
+    Assert.assertEquals("子丑", daYun[1].getXunKong());
   }
 
 }

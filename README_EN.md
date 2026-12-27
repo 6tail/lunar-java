@@ -2,7 +2,7 @@
 
 lunar is a calendar library for Solar and Chinese Lunar.
 
-> Support since java 1.5
+> Support since java 1.8
 
 [简体中文](https://github.com/6tail/lunar-java/blob/master/README.md)
 
@@ -12,7 +12,7 @@ lunar is a calendar library for Solar and Chinese Lunar.
 <dependency>
   <groupId>cn.6tail</groupId>
   <artifactId>lunar</artifactId>
-  <version>1.7.9</version>
+  <version>1.8.0</version>
 </dependency>
 ```
 

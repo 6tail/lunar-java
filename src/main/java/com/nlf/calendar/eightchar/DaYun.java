@@ -111,7 +111,7 @@ public class DaYun {
    * @return 旬
    */
   public String getXun(){
-    return LunarUtil.getXun(getGanZhi());
+    return index < 1 ? "" : LunarUtil.getXun(getGanZhi());
   }
 
   /**
@@ -119,7 +119,7 @@ public class DaYun {
    * @return 旬空(空亡)
    */
   public String getXunKong(){
-    return LunarUtil.getXunKong(getGanZhi());
+    return index < 1 ? "" : LunarUtil.getXunKong(getGanZhi());
   }
 
   /**

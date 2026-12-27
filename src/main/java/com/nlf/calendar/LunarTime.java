@@ -314,7 +314,12 @@ public class LunarTime {
     //顺逆
     String solarYmd = lunar.getSolar().toYmd();
     Map<String, Solar> jieQi = lunar.getJieQiTable();
-    boolean asc = solarYmd.compareTo(jieQi.get("冬至").toYmd()) >= 0 && solarYmd.compareTo(jieQi.get("夏至").toYmd()) < 0;
+    boolean asc = false;
+    if (solarYmd.compareTo(jieQi.get("冬至").toYmd()) >= 0 && solarYmd.compareTo(jieQi.get("夏至").toYmd()) < 0) {
+      asc = true;
+    } else if (solarYmd.compareTo(jieQi.get("DONG_ZHI").toYmd()) >= 0) {
+      asc = true;
+    }
     int start = asc ? 7 : 3;
     String dayZhi = lunar.getDayZhi();
     if ("子午卯酉".contains(dayZhi)) {

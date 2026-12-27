@@ -85,4 +85,13 @@ public class NineStarTest {
         Assert.assertEquals("三碧木天玑", m.getNineStar().toString());
     }
 
+    @Test
+    public void test13() {
+        Assert.assertEquals("九紫火隐元", Solar.fromYmdHms(2024, 12, 20, 0, 0, 0).getLunar().getTime().getNineStar().toString());
+        Assert.assertEquals("四绿木天权", Solar.fromYmdHms(2024, 12, 21, 0, 0, 0).getLunar().getTime().getNineStar().toString());
+        Assert.assertEquals("一白水天枢", Solar.fromYmdHms(2024, 12, 23, 0, 0, 0).getLunar().getTime().getNineStar().toString());
+        Assert.assertEquals("二黑土天璇", Solar.fromYmdHms(2024, 12, 23, 2, 0, 0).getLunar().getTime().getNineStar().toString());
+        Assert.assertEquals("一白水天枢", Solar.fromYmdHms(2025, 1, 1, 0, 0, 0).getLunar().getTime().getNineStar().toString());
+    }
+
 }

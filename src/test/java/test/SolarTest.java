@@ -195,4 +195,17 @@ public class SolarTest {
     Assert.assertEquals("2024-02-29", solar.nextMonth(6).toYmd());
   }
 
+  @Test
+  public void test31(){
+    Assert.assertEquals(3, Solar.fromYmd(2025, 1, 28).getSalaryRate());
+    Assert.assertEquals(3, Solar.fromYmd(2026, 2, 16).getSalaryRate());
+    Assert.assertEquals(3, Solar.fromYmd(2025, 5, 2).getSalaryRate());
+    Assert.assertEquals(3, Solar.fromYmd(2026, 5, 2).getSalaryRate());
+    Assert.assertEquals(2, Solar.fromYmd(2026, 2, 15).getSalaryRate());
+    Assert.assertEquals(2, Solar.fromYmd(2026, 2, 20).getSalaryRate());
+    Assert.assertEquals(2, Solar.fromYmd(2026, 5, 3).getSalaryRate());
+    Assert.assertEquals(1, Solar.fromYmd(2024, 2, 9).getSalaryRate());
+    Assert.assertEquals(2, Solar.fromYmd(2024, 5, 2).getSalaryRate());
+  }
+
 }

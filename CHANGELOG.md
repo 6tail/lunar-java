@@ -60,3 +60,8 @@
 1. 修复：道歷改为道曆。
 2. 修复：SolarUtil.getWeeksOfMonth月初跨周少算一周的问题。
 3. 修复：2014-10-04和2015-10-04法定假日target的错误。
+
+## [1.8.0] - 2026-12-27
+1. 修复：Solar.getSalaryRate部分法定节假日未返回3倍的问题。
+2. 修复：DaYun.getXun和getXunKong首项报错的问题。
+3. 修复：冬至后LunarTime.getNineStar顺逆错误。

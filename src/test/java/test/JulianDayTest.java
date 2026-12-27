@@ -22,4 +22,11 @@ public class JulianDayTest {
     Solar solar = Solar.fromJulianDay(2459045.5);
     Assert.assertEquals("2020-07-15 00:00:00", solar.toYmdHms());
   }
+
+  @Test
+  public void testJD2SolarHourCarry() {
+    Assert.assertEquals("1582-10-15 00:00:00", Solar.fromJulianDay(2299160.499999).toYmdHms());
+    Assert.assertEquals("2027-03-01 00:00:00", Solar.fromJulianDay(2461465.499999).toYmdHms());
+    Assert.assertEquals("2028-03-01 00:00:00", Solar.fromJulianDay(2461831.499999).toYmdHms());
+  }
 }

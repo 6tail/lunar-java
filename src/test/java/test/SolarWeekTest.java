@@ -1,6 +1,8 @@
 package test;
 
+import com.nlf.calendar.SolarMonth;
 import com.nlf.calendar.SolarWeek;
+import com.nlf.calendar.util.SolarUtil;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -81,6 +83,21 @@ public class SolarWeekTest {
   public void test11() {
     SolarWeek week = SolarWeek.fromYmd(2022, 3, 6, 1);
     Assert.assertEquals(10, week.getIndexInYear());
+  }
+
+  @Test
+  public void test12() {
+    java.util.List<SolarWeek> weeks = SolarMonth.fromYm(2022, 7).getWeeks(0);
+    SolarWeek last = weeks.get(weeks.size() - 1);
+    Assert.assertEquals("2022.7.6", last.toString());
+    Assert.assertEquals(1, last.getDaysInMonth().size());
+    Assert.assertEquals("2022-07-31", last.getDaysInMonth().get(0).toYmd());
+    Assert.assertEquals("2022-08-06", last.getDays().get(6).toYmd());
+    for (int start = 0; start < 7; start++) {
+      SolarWeek w = SolarWeek.fromYmd(1582, 10, 31, start);
+      Assert.assertEquals(SolarUtil.getWeeksOfMonth(1582, 10, start), w.getIndex());
+      Assert.assertEquals(w.toString(), SolarWeek.fromYmd(1582, 11, 1, start).next(-1, true).toString());
+    }
   }
 
 }

@@ -365,12 +365,17 @@ public class Solar {
             }
             // 验证一下
             Solar solar = Solar.fromYmdHms(solarTime.getYear(), solarTime.getMonth(), solarTime.getDay(), hour, mi, s);
-            if (d == 30) {
-              solar = solar.nextHour(-1);
-            }
             Lunar lunar = solar.getLunar();
             String dgz = (2 == sect) ? lunar.getDayInGanZhiExact2() : lunar.getDayInGanZhiExact();
-            if (lunar.getYearInGanZhiExact().equals(yearGanZhi) && lunar.getMonthInGanZhiExact().equals(monthGanZhi) && dgz.equals(dayGanZhi) && lunar.getTimeInGanZhi().equals(timeGanZhi)) {
+            boolean matched = lunar.getYearInGanZhiExact().equals(yearGanZhi) && lunar.getMonthInGanZhiExact().equals(monthGanZhi) && dgz.equals(dayGanZhi) && lunar.getTimeInGanZhi().equals(timeGanZhi);
+            if (!matched && d >= 29) {
+              // 下一节令当天(两节令相隔29至32天)，整点可能已过节令，往前推1小时再验证
+              solar = solar.nextHour(-1);
+              lunar = solar.getLunar();
+              dgz = (2 == sect) ? lunar.getDayInGanZhiExact2() : lunar.getDayInGanZhiExact();
+              matched = lunar.getYearInGanZhiExact().equals(yearGanZhi) && lunar.getMonthInGanZhiExact().equals(monthGanZhi) && dgz.equals(dayGanZhi) && lunar.getTimeInGanZhi().equals(timeGanZhi);
+            }
+            if (matched) {
               l.add(solar);
             }
           }

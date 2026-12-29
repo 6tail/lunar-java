@@ -114,7 +114,7 @@ public class SolarMonth {
    * @return 阳历日期列表
    */
   public List<Solar> getDays() {
-    List<Solar> l = new ArrayList<Solar>(31);
+    List<Solar> l = new ArrayList<>(31);
     Solar d = new Solar(year, month, 1);
     l.add(d);
     int days = SolarUtil.getDaysOfMonth(year, month);
@@ -130,15 +130,11 @@ public class SolarMonth {
    * @return 周列表
    */
   public List<SolarWeek> getWeeks(int start) {
-    List<SolarWeek> l = new ArrayList<SolarWeek>();
+    List<SolarWeek> l = new ArrayList<>();
     SolarWeek week = SolarWeek.fromYmd(year, month, 1, start);
-    while (true) {
+    while (week.getYear() == year && week.getMonth() == month) {
       l.add(week);
-      week = week.next(1, false);
-      Solar firstDay = week.getFirstDay();
-      if (firstDay.getYear() > year || firstDay.getMonth() > month) {
-        break;
-      }
+      week = week.next(1, true);
     }
     return l;
   }

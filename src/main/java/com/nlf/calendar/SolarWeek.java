@@ -165,7 +165,11 @@ public class SolarWeek {
     if(offset < 0) {
       offset += 7;
     }
-    return (int) Math.ceil((day + offset) / 7D);
+    int d = day;
+    if (1582 == year && 10 == month && d >= 15) {
+      d -= 10;
+    }
+    return (int) Math.ceil((d + offset) / 7D);
   }
 
   /**
@@ -219,7 +223,8 @@ public class SolarWeek {
               week = new SolarWeek(lastDay.getYear(), lastDay.getMonth(), lastDay.getDay(), start);
               weekMonth = week.getMonth();
             } else {
-              solar = Solar.fromYmd(week.getYear(), week.getMonth(), SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth()));
+              int days = SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth());
+              solar = Solar.fromYmd(week.getYear(), week.getMonth(), 1).next(days - 1);
               week = new SolarWeek(solar.getYear(), solar.getMonth(), solar.getDay(), start);
             }
           }
@@ -286,7 +291,7 @@ public class SolarWeek {
    */
   public List<Solar> getDaysInMonth() {
     List<Solar> days = this.getDays();
-    List<Solar> l = new ArrayList<Solar>();
+    List<Solar> l = new ArrayList<>();
     for (Solar day : days) {
       if (month != day.getMonth()) {
         continue;

@@ -253,12 +253,12 @@ public class BaZiTest {
   @Test
   public void testBaZi2Solar() {
     List<Solar> l = Solar.fromBaZi("丙辰","丁酉","丙子","甲午");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1916-10-06 12:00:00");
     expected.add("1976-09-21 12:00:00");
     Assert.assertEquals(expected, actual);
@@ -267,12 +267,12 @@ public class BaZiTest {
   @Test
   public void testBaZi2Solar1() {
     List<Solar> l = Solar.fromBaZi("壬寅","庚戌","己未","乙亥");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("2022-11-02 22:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -280,12 +280,12 @@ public class BaZiTest {
   @Test
   public void testBaZi2Solar2() {
     List<Solar> l = Solar.fromBaZi("己卯","辛未","甲戌","壬申");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1939-08-05 16:00:00");
     expected.add("1999-07-21 16:00:00");
     Assert.assertEquals(expected, actual);
@@ -294,12 +294,12 @@ public class BaZiTest {
   @Test
   public void testBaZi2Solar3() {
     List<Solar> l = Solar.fromBaZi("庚子","戊子","己卯","庚午");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1901-01-01 12:00:00");
     expected.add("1960-12-17 12:00:00");
     Assert.assertEquals(expected, actual);
@@ -308,12 +308,12 @@ public class BaZiTest {
   @Test
   public void testBaZi2Solar4() {
     List<Solar> l = Solar.fromBaZi("庚子","癸未","乙丑","丁亥");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1960-08-05 22:00:00");
     expected.add("2020-07-21 22:00:00");
     Assert.assertEquals(expected, actual);
@@ -370,12 +370,12 @@ public class BaZiTest {
   @Test
   public void test14() {
     List<Solar> l = Solar.fromBaZi("癸卯","甲寅","甲寅","甲子", 2, 1843);
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1843-02-09 00:00:00");
     expected.add("2023-02-25 00:00:00");
     Assert.assertEquals(expected, actual);
@@ -384,12 +384,12 @@ public class BaZiTest {
   @Test
   public void test15() {
     List<Solar> l = Solar.fromBaZi("己亥","丁丑","壬寅","戊申");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1900-01-29 16:00:00");
     expected.add("1960-01-15 16:00:00");
     Assert.assertEquals(expected, actual);
@@ -398,12 +398,12 @@ public class BaZiTest {
   @Test
   public void test16() {
     List<Solar> l = Solar.fromBaZi("己亥","丙子","癸酉","庚申");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1959-12-17 16:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -427,12 +427,12 @@ public class BaZiTest {
   @Test
   public void test19() {
     List<Solar> l = Solar.fromBaZi("丁丑","癸卯","癸丑","辛酉");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1937-03-27 18:00:00");
     expected.add("1997-03-12 18:00:00");
     Assert.assertEquals(expected, actual);
@@ -441,12 +441,12 @@ public class BaZiTest {
   @Test
   public void test20() {
     List<Solar> l = Solar.fromBaZi("乙未","己卯","丁丑","甲辰");
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1955-03-17 08:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -507,12 +507,12 @@ public class BaZiTest {
   @Test
   public void test29() {
     List<Solar> l = Solar.fromBaZi("甲辰","丙寅","壬戌","壬子", 2);
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("2024-02-28 23:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -520,12 +520,12 @@ public class BaZiTest {
   @Test
   public void test30() {
     List<Solar> l = Solar.fromBaZi("甲辰","丙寅","癸亥","壬子", 1);
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("2024-02-29 00:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -533,12 +533,12 @@ public class BaZiTest {
   @Test
   public void test31() {
     List<Solar> l = Solar.fromBaZi("丁卯","丁未","甲申","乙丑", 1, 1900);
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solar : l) {
       actual.add(solar.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1987-08-03 02:00:00");
     Assert.assertEquals(expected, actual);
   }
@@ -553,12 +553,12 @@ public class BaZiTest {
   @Test
   public void test50() {
     List<Solar> solarTimes = Solar.fromBaZi("壬申", "壬寅", "庚辰", "甲申", 1, 1801);
-    List<String> actual = new ArrayList<String>();
+    List<String> actual = new ArrayList<>();
     for (Solar solarTime : solarTimes) {
       actual.add(solarTime.toYmdHms());
     }
 
-    List<String> expected = new ArrayList<String>();
+    List<String> expected = new ArrayList<>();
     expected.add("1812-02-18 16:00:00");
     expected.add("1992-03-05 15:00:00");
     Assert.assertEquals(expected, actual);
@@ -570,5 +570,32 @@ public class BaZiTest {
     Lunar lunar = solar.getLunar();
     EightChar eightChar = lunar.getEightChar();
     Assert.assertEquals("时柱", "癸巳", eightChar.getTime());
+  }
+
+  @Test
+  public void test52() {
+    List<String> actual = new ArrayList<>();
+    for (Solar solar : Solar.fromBaZi("乙未", "戊寅", "辛巳", "戊子", 2, 2000)) {
+      actual.add(solar.toYmdHms());
+    }
+    Assert.assertEquals(java.util.Collections.singletonList("2015-03-06 00:00:00"), actual);
+
+    actual = new ArrayList<>();
+    for (Solar solar : Solar.fromBaZi("乙未", "庚辰", "壬午", "壬寅", 1, 2000)) {
+      actual.add(solar.toYmdHms());
+    }
+    Assert.assertEquals(java.util.Collections.singletonList("2015-05-06 03:00:00"), actual);
+
+    actual = new ArrayList<>();
+    for (Solar solar : Solar.fromBaZi("乙未", "庚辰", "壬午", "壬寅", 2, 2000)) {
+      actual.add(solar.toYmdHms());
+    }
+    Assert.assertEquals(java.util.Collections.singletonList("2015-05-06 03:00:00"), actual);
+
+    actual = new ArrayList<>();
+    for (Solar solar : Solar.fromBaZi("乙未", "辛巳", "壬午", "壬寅", 2, 2000)) {
+      actual.add(solar.toYmdHms());
+    }
+    Assert.assertEquals(java.util.Collections.singletonList("2015-05-06 04:00:00"), actual);
   }
 }
